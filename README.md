@@ -5,8 +5,7 @@ and write chords, arpeggios, bass lines, Euclidean rhythms or generative melodie
 key, with a live preview before anything touches your track.
 
 <p>
-  <img src="docs/screenshot-dark.png" alt="MIDI Creator, dark theme" width="460">
-  <img src="docs/screenshot-grey.png" alt="MIDI Creator, grey theme" width="460">
+  <img src="docs/screenshot.png" alt="MIDI Creator" width="900">
 </p>
 
 ## Features

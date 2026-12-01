@@ -1,26 +1,27 @@
 {
-    "package_name": "MIDI Creator",
-    "id": "com.fedetrillo.midicreator",
-    "title": "MIDI Creator",
-    "name": "MIDI Creator",
-    "version": "1.0.2",
-    "manufacturer": "Fede Trillo",
-    "contact": "fedetrillo@gmail.com",
-    "description": "From a key to a full MIDI part in seconds. Build a progression (or follow LUNA's Chord ruler) and write chords, arpeggios, bass lines, Euclidean rhythms or generative melodies, always in key, with a live preview before anything touches your track. Getting-started guide, 7 languages.",
-    "categories": [
-        "MIDI",
-        "Create"
-    ],
-    "icon": "icon.png",
-    "sdk_version": "3.1.2",
-    "min_luna_version": "3.1.2",
-    "engines": [
-        "luna"
-    ],
-    "html": "index.html",
-    "target": "window",
-    "floating": true,
-    "show_with_session": true,
-    "width": 900,
-    "height": 790
+  "package_name": "MIDI Creator",
+  "id": "com.fedetrillo.midicreator",
+  "title": "MIDI Creator",
+  "name": "MIDI Creator",
+  "version": "1.1.0",
+  "manufacturer": "Fede Trillo",
+  "contact": "fedetrillo@gmail.com",
+  "description": "From a key to a full MIDI part in seconds. Build a progression (or follow LUNA's Chord ruler) and write chords, arpeggios, bass lines, Euclidean rhythms or generative melodies, always in key, with a live preview before anything touches your track. Getting-started guide, 7 languages.",
+  "categories": [
+    "MIDI",
+    "Create"
+  ],
+  "icon": "icon.png",
+  "sdk_version": "3.1.2",
+  "min_luna_version": "3.1.2",
+  "engines": [
+    "luna"
+  ],
+  "html": "index.html",
+  "target": "window",
+  "floating": true,
+  "show_with_session": true,
+  "width": 900,
+  "height": 720,
+  "unload_on_close": true
 }

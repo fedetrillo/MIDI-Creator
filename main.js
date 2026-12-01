@@ -7,7 +7,7 @@
 (() => {
   const $ = (id) => document.getElementById(id);
   const T = window.StrumTheory, G = window.MidiCreate;
-  const VERSION = '1.0.2';
+  const VERSION = '1.1.0';
   const KEY = 'com.fedetrillo.midicreator.';
   const store = {
     get: (k) => { try { return JSON.parse(localStorage.getItem(KEY + k)); } catch { return null; } },
@@ -120,12 +120,13 @@
     box.querySelector('.kl').textContent = label;
     const svg = box.querySelector('svg'), kv = box.querySelector('.kv');
     const pt = (deg, r) => { const rad = (deg - 90) * Math.PI / 180; return [20 + r * Math.cos(rad), 20 + r * Math.sin(rad)]; };
-    const arc = (from, to) => { const [x1, y1] = pt(from, 15), [x2, y2] = pt(to, 15); return `M${x1.toFixed(2)} ${y1.toFixed(2)}A15 15 0 ${to - from > 180 ? 1 : 0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`; };
+    const arc = (from, to, r = 15) => { const [x1, y1] = pt(from, r), [x2, y2] = pt(to, r); return `M${x1.toFixed(2)} ${y1.toFixed(2)}A${r} ${r} 0 ${to - from > 180 ? 1 : 0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`; };
     const zero = min < 0 && max > 0 ? -135 + ((0 - min) / (max - min)) * 270 : -135;
     const paint = () => {
       const frac = (value - min) / (max - min || 1), a = -135 + frac * 270, [px, py] = pt(a, 10);
       const lo = Math.min(zero, a), hi = Math.max(zero, a);
-      svg.innerHTML = `<path d="${arc(-135, 135)}" class="ktrack"/>${hi - lo > 0.5 ? `<path d="${arc(lo, hi)}" class="kval"/>` : ''}<line x1="20" y1="20" x2="${px.toFixed(2)}" y2="${py.toFixed(2)}" class="kptr"/>`;
+      if (document.documentElement.dataset.skin === 'luna') svg.innerHTML = `<circle cx="20" cy="20" r="18.6" class="lk-rim"/><circle cx="20" cy="20" r="18.6" class="lk-knurl"/><circle cx="20" cy="20" r="15.6" class="lk-well"/><path d="${arc(-135, 135, 13.4)}" class="lk-track"/>${hi - lo > 0.5 ? `<path d="${arc(lo, hi, 13.4)}" class="lk-val"/>` : ''}<circle cx="20" cy="20" r="10.4" class="lk-cap"/><line x1="${pt(a, 3)[0].toFixed(2)}" y1="${pt(a, 3)[1].toFixed(2)}" x2="${pt(a, 8.2)[0].toFixed(2)}" y2="${pt(a, 8.2)[1].toFixed(2)}" class="lk-ptr"/>`;
+      else svg.innerHTML = `<path d="${arc(-135, 135)}" class="ktrack"/>${hi - lo > 0.5 ? `<path d="${arc(lo, hi)}" class="kval"/>` : ''}<line x1="20" y1="20" x2="${px.toFixed(2)}" y2="${py.toFixed(2)}" class="kptr"/>`;
       kv.textContent = fmt(value);
     };
     const set = (v) => { v = Math.max(min, Math.min(max, Math.round(v / step) * step)); if (v === value) return; value = v; paint(); onSet(v); };
@@ -137,6 +138,7 @@
     };
     svg.onwheel = (ev) => { ev.preventDefault(); set(value + (ev.deltaY < 0 ? 1 : -1) * Math.max(step, Math.round((max - min) / 100 / step) * step)); };
     svg.ondblclick = () => set(def);
+    window.addEventListener('skinchange', paint);
     paint();
     return box;
   }
